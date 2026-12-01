@@ -1,36 +1,62 @@
 (() => {
   "use strict";
 
-  // ---- ASCII art: render once, scale to the viewport ----
+  // ---- ASCII art: draw the characters onto a canvas ----
+  // A canvas uses greyscale anti-aliasing, so tiny shade characters don't get the
+  // coloured fringes that ClearType adds to normal page text.
   const art = window.ART;
-  const pre = document.getElementById("art");
-  if (art && pre) {
-    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    let html = "";
-    for (let y = 0; y < art.rows.length; y++) {
-      const row = art.rows[y], cls = art.cls[y];
-      let run = "", k = cls[0];
-      const flush = () => { html += k !== "." ? `<span class="${k}">${esc(run)}</span>` : esc(run); };
-      for (let x = 0; x < row.length; x++) {
-        if (cls[x] !== k) { flush(); run = ""; k = cls[x]; }
-        run += row[x];
-      }
-      flush();
-      html += "\n";
-    }
-    pre.innerHTML = html;
+  const canvas = document.getElementById("art");
+  if (art && canvas) {
+    const ctx = canvas.getContext("2d");
+    const rows = art.rows.length, cols = art.cols;
+    const LINE = 1.2, ADV = 0.6;          // line height and glyph advance, in em
+    const INK = "#e4e1d8", LIGHT = "#fff3f0", RED = "#ff4a3d";
 
-    const fit = () => {
-      const rows = art.rows.length, cols = art.cols;
+    const draw = () => {
       const mobile = window.innerWidth <= 820;
       const maxH = window.innerHeight * (mobile ? 0.55 : 0.94);
       const maxW = window.innerWidth * (mobile ? 0.92 : 0.55);
-      const size = Math.min(maxH / (rows * 1.2), maxW / (cols * 0.6));
-      pre.style.fontSize = `${Math.max(2, size)}px`;
+      const fs = Math.max(2, Math.min(maxH / (rows * LINE), maxW / (cols * ADV)));
+      const cw = fs * ADV, lh = fs * LINE;
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+
+      canvas.style.width = `${cols * cw}px`;
+      canvas.style.height = `${rows * lh}px`;
+      canvas.width = Math.round(cols * cw * dpr);
+      canvas.height = Math.round(rows * lh * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cols * cw, rows * lh);
+      ctx.font = `${fs}px "JetBrains Mono", ui-monospace, monospace`;
+      ctx.textBaseline = "middle";
+
+      for (let y = 0; y < rows; y++) {
+        const row = art.rows[y], cls = art.cls[y];
+        const cy = y * lh + lh / 2;
+        for (let x = 0; x < cols; x++) {
+          const k = cls[x];
+          if (k === ".") continue;
+          if (k === "b") {
+            ctx.shadowColor = RED;
+            ctx.shadowBlur = fs * 2.2;
+            ctx.fillStyle = LIGHT;
+          } else {
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = INK;
+          }
+          ctx.fillText(row[x], x * cw, cy);
+        }
+      }
+      ctx.shadowBlur = 0;
     };
-    fit();
-    window.addEventListener("resize", fit);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+    const start = () => draw();
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load('12px "JetBrains Mono"', "░▒▓█").then(start, start);
+    } else {
+      start();
+    }
+    let t = 0;
+    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(draw, 100); });
   }
 
   // ---- copy buttons ----
