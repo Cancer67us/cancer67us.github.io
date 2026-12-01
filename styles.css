@@ -32,7 +32,7 @@ html { background: var(--bg); }
 
 body {
   display: grid;
-  grid-template-columns: minmax(300px, 40vw) minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   margin: 0;
   background: var(--bg);
   color: var(--fg);
@@ -82,26 +82,24 @@ mark {
 
 .tower {
   margin: 0;
-  padding: 10px 0 0;
-  color: var(--dim);
-  font: 400 12px/14px var(--mono);
+  padding: 0 14px;
+  color: #cfcbc0;
+  font-family: var(--mono);
+  font-size: 6px;          /* set by tower.js to fit the column */
+  line-height: 1.2;
   white-space: pre;
   user-select: none;
 }
-.tower .s { color: #4a5470; }                      /* stars */
-.tower .s2 { color: #9fb0d8; }
-.tower .tr { color: #b8574a; }                     /* red paint band */
-.tower .tw { color: #9c9a93; }                     /* white paint band */
-.tower .leg.tr { color: #e0705f; }
-.tower .leg.tw { color: #e8e5dc; }
-.tower .whip { color: #c9c6bd; }
-.tower .c { color: #ffffff; font-weight: 700; }    /* climber */
-.tower .r, .tower .r2 {
-  color: #ff5a48;
-  text-shadow: 0 0 4px #ff3b2f, 0 0 12px rgba(255, 59, 47, 0.8), 0 0 26px rgba(255, 59, 47, 0.45);
+.tower .w { color: #e9e6dd; }                       /* white steel */
+.tower .o { color: #c4664f; }                       /* red/orange paint */
+.tower .R { color: #ff5a48; }                       /* lit red by the lights */
+.tower .s { color: #8fa3d6; }                       /* stars */
+.tower .c { color: #fff; text-shadow: 0 0 3px #fff; }  /* climber */
+.tower .r {
+  color: #ffd0c8;
+  text-shadow: 0 0 3px #ff3b2f, 0 0 8px #ff3b2f, 0 0 18px rgba(255, 59, 47, 0.7);
   animation: blink 1.6s steps(1) infinite;
 }
-.tower .r2 { animation-delay: 0.8s; }
 
 @keyframes blink { 50% { opacity: 0.15; } }
 
@@ -205,6 +203,8 @@ p { margin: 0 0 18px; }
   body { display: block; }
   .tower-col {
     position: relative;
+    display: flex;
+    justify-content: center;
     height: 52vh;
     border-right: 0;
     border-bottom: 1px solid var(--line);
