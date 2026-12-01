@@ -1,7 +1,39 @@
 (() => {
   "use strict";
 
-  // Copy buttons (discord handle, install command).
+  // ---- ASCII art: render once, scale to the viewport ----
+  const art = window.ART;
+  const pre = document.getElementById("art");
+  if (art && pre) {
+    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    let html = "";
+    for (let y = 0; y < art.rows.length; y++) {
+      const row = art.rows[y], cls = art.cls[y];
+      let run = "", k = cls[0];
+      const flush = () => { html += k !== "." ? `<span class="${k}">${esc(run)}</span>` : esc(run); };
+      for (let x = 0; x < row.length; x++) {
+        if (cls[x] !== k) { flush(); run = ""; k = cls[x]; }
+        run += row[x];
+      }
+      flush();
+      html += "\n";
+    }
+    pre.innerHTML = html;
+
+    const fit = () => {
+      const rows = art.rows.length, cols = art.cols;
+      const mobile = window.innerWidth <= 820;
+      const maxH = window.innerHeight * (mobile ? 0.55 : 0.94);
+      const maxW = window.innerWidth * (mobile ? 0.92 : 0.55);
+      const size = Math.min(maxH / (rows * 1.2), maxW / (cols * 0.6));
+      pre.style.fontSize = `${Math.max(2, size)}px`;
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  }
+
+  // ---- copy buttons ----
   for (const button of document.querySelectorAll("[data-copy]")) {
     let timer = 0;
     button.addEventListener("click", async () => {
@@ -24,103 +56,42 @@
     });
   }
 
-  // Status bar: current section.
-  const sectionEl = document.getElementById("status-section");
-  const sections = [...document.querySelectorAll("section[data-name]")];
-  const updateSection = () => {
-    const mid = window.innerHeight * 0.4;
-    let current = sections[0];
-    for (const s of sections) if (s.getBoundingClientRect().top <= mid) current = s;
-    if (sectionEl && current) sectionEl.textContent = current.dataset.name;
-  };
-  window.addEventListener("scroll", updateSection, { passive: true });
-  updateSection();
-
-  // Status bar: local time in Slovakia.
-  const timeEl = document.getElementById("status-time");
-  const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Bratislava" });
-  const fetchTimeEl = document.getElementById("fetch-time");
-  const tick = () => {
-    const t = fmt.format(new Date());
-    if (timeEl) timeEl.textContent = `sk ${t}`;
-    if (fetchTimeEl) fetchTimeEl.textContent = t;
-  };
-  tick();
-  setInterval(tick, 15000);
-
-  // ---- Live GitHub data: recent commits, repo count, last push per project ----
-
-  const USER = "axel0n";
-  const CACHE_KEY = "gh-cache-v2";
-  const CACHE_MS = 10 * 60 * 1000;
-
-  const ago = (iso) => {
-    const s = (Date.now() - new Date(iso).getTime()) / 1000;
-    if (s < 3600) return `${Math.max(1, Math.round(s / 60))}m ago`;
-    if (s < 86400) return `${Math.round(s / 3600)}h ago`;
-    if (s < 86400 * 60) return `${Math.round(s / 86400)}d ago`;
-    return `${Math.round(s / (86400 * 30))}mo ago`;
-  };
-
-  const getJSON = async (url) => {
-    const r = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
-    if (!r.ok) throw new Error(`${r.status}`);
-    return r.json();
-  };
-
-  async function loadGitHub() {
-    try {
-      const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
-      if (cached && Date.now() - cached.at < CACHE_MS) return cached.data;
-    } catch { /* ignore */ }
-
-    const repos = await getJSON(`https://api.github.com/users/${USER}/repos?sort=pushed&per_page=30`);
-    const own = repos.filter((r) => !r.fork);
-    // the site itself is noise in the log; show project work
-    const recent = own.filter((r) => r.name.toLowerCase() !== `${USER}.github.io`).slice(0, 4);
-    const lists = await Promise.all(recent.map((r) =>
-      getJSON(`https://api.github.com/repos/${USER}/${r.name}/commits?per_page=4`)
-        .then((cs) => cs.map((c) => ({
-          repo: r.name,
-          sha: c.sha.slice(0, 7),
-          url: c.html_url,
-          msg: (c.commit.message || "").split("\n")[0],
-          date: c.commit.author?.date || c.commit.committer?.date,
-        })))
-        .catch(() => []),
-    ));
-    const commits = lists.flat().sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 7);
-    const data = {
-      count: own.length,
-      repos: Object.fromEntries(own.map((r) => [r.name.toLowerCase(), { pushed: r.pushed_at, stars: r.stargazers_count }])),
-      commits,
-    };
-    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data })); } catch { /* ignore */ }
-    return data;
+  // ---- local time in the footer ----
+  const timeEl = document.getElementById("local-time");
+  if (timeEl) {
+    const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Bratislava" });
+    const tick = () => { timeEl.textContent = `${fmt.format(new Date())} local time`; };
+    tick();
+    setInterval(tick, 30000);
   }
 
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
-  loadGitHub().then((data) => {
-    const reposEl = document.getElementById("fetch-repos");
-    if (reposEl) reposEl.textContent = `${data.count} public`;
-
-    const log = document.getElementById("gitlog");
-    if (log) {
-      log.innerHTML = data.commits.length
-        ? data.commits.map((c) => `<li><a class="sha" href="${esc(c.url)}" target="_blank" rel="noreferrer">${esc(c.sha)}</a><span class="msg" title="${esc(c.msg)}">${esc(c.msg)}</span><span class="where"><b>${esc(c.repo)}</b> · ${ago(c.date)}</span></li>`).join("")
-        : `<li class="dim">no public commits yet</li>`;
-    }
-
-    for (const el of document.querySelectorAll(".live[data-repo]")) {
-      const r = data.repos[el.dataset.repo.toLowerCase()];
-      if (!r) continue;
-      el.textContent = `pushed ${ago(r.pushed)}${r.stars ? ` · ★${r.stars}` : ""}`;
-    }
-  }).catch(() => {
-    const log = document.getElementById("gitlog");
-    if (log) log.innerHTML = `<li class="dim">github is rate-limiting this ip, try later</li>`;
-    const reposEl = document.getElementById("fetch-repos");
-    if (reposEl) reposEl.textContent = "github.com/axel0n";
-  });
+  // ---- "pushed 3d ago" on project cards, from the public GitHub API (cached 10 min) ----
+  const live = document.querySelectorAll(".live[data-repo]");
+  if (live.length) {
+    const KEY = "gh-repos-v1";
+    const ago = (iso) => {
+      const s = (Date.now() - new Date(iso).getTime()) / 1000;
+      if (s < 3600) return `${Math.max(1, Math.round(s / 60))}m ago`;
+      if (s < 86400) return `${Math.round(s / 3600)}h ago`;
+      if (s < 86400 * 60) return `${Math.round(s / 86400)}d ago`;
+      return `${Math.round(s / (86400 * 30))}mo ago`;
+    };
+    const load = async () => {
+      try {
+        const c = JSON.parse(sessionStorage.getItem(KEY) || "null");
+        if (c && Date.now() - c.at < 600000) return c.data;
+      } catch { /* ignore */ }
+      const r = await fetch("https://api.github.com/users/axel0n/repos?per_page=100");
+      if (!r.ok) throw new Error(String(r.status));
+      const data = Object.fromEntries((await r.json()).map((x) => [x.name.toLowerCase(), { pushed: x.pushed_at, stars: x.stargazers_count }]));
+      try { sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), data })); } catch { /* ignore */ }
+      return data;
+    };
+    load().then((repos) => {
+      for (const el of live) {
+        const r = repos[el.dataset.repo.toLowerCase()];
+        if (r) el.textContent = `pushed ${ago(r.pushed)}${r.stars ? ` · ★${r.stars}` : ""}`;
+      }
+    }).catch(() => { /* labels just stay empty */ });
+  }
 })();
