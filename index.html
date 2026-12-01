@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>axel0n</title>
+    <meta name="description" content="Axel — full-stack developer from Slovakia, specialised in compression. Rust and Python." />
+    <meta property="og:title" content="axel0n" />
+    <meta property="og:description" content="Full-stack developer from Slovakia, specialised in compression." />
+    <meta name="theme-color" content="#080a0e" />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" rel="stylesheet" />
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="stylesheet" href="styles.css?v=1" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <canvas id="field" class="field" aria-hidden="true"></canvas>
+
+    <header class="hero">
+      <h1 class="wordmark" aria-label="axel0n">
+        <span>a</span><span>x</span><span>e</span><span>l</span><span class="zero">0</span><span>n</span>
+      </h1>
+      <p class="hero-line">Technically a vibe coder from Slovakia.</p>
+      <p class="hero-meta">rust · python · full-stack · compression</p>
+      <div class="hero-links">
+        <a class="pill" href="https://github.com/axel0n" target="_blank" rel="noreferrer">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.26 5.69.41.35.77 1.05.77 2.12v3.14c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="pill mono" type="button" data-copy="paul_orwhatever" aria-label="Copy Discord username">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1A19.7 19.7 0 0 0 6.3 21l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 11.8 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.6 19.6 0 0 0 6-3c.4-5.2-.7-9.7-3.4-13.6ZM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>
+          <code>@paul_orwhatever</code>
+          <span class="copied" aria-live="polite">Copied</span>
+        </button>
+      </div>
+      <a class="scroll-cue" href="#work" aria-label="Scroll to work"><span></span></a>
+    </header>
+
+    <main>
+      <section class="intro reveal">
+        <p>I make files <em>smaller</em>,<br />then build the apps around it.</p>
+      </section>
+
+      <section id="work" class="work">
+        <p class="section-label reveal">selected work</p>
+
+        <article class="project reveal">
+          <div class="project-main">
+            <p class="index">01</p>
+            <h2>Implode</h2>
+            <p class="pitch">A lossless compressor that beats zstd -22 on size while encoding faster. LZ matching, adaptive entropy coding and a chunked container you can stream or seek.</p>
+            <ul class="tags"><li>Rust</li><li>Compression engine</li><li>CLI</li><li class="muted">closed source</li></ul>
+            <div class="links">
+              <a class="pill small" href="https://www.implode-cli.app" target="_blank" rel="noreferrer">implode-cli.app ↗</a>
+              <button class="pill small mono" type="button" data-copy="npm i -g implode-cli" aria-label="Copy install command">
+                <code>$ npm i -g implode-cli</code><span class="copied" aria-live="polite">Copied</span>
+              </button>
+            </div>
+          </div>
+          <div class="stat">
+            <p class="stat-num">9.8<small>%</small></p>
+            <p class="stat-cap">smaller than zstd -22 on a 190 MB corpus, and faster to encode</p>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-main">
+            <p class="index">02</p>
+            <h2>Voidex</h2>
+            <p class="pitch">Free, local-first file compression for Windows. Drag a file to the right edge of the screen, drop it, done. Picks the codec per file and verifies every archive.</p>
+            <ul class="tags"><li>TypeScript</li><li>Rust</li><li>zstd · Brotli · LZ4 · xz</li></ul>
+            <div class="links">
+              <a class="pill small" href="https://www.voidex.cyou" target="_blank" rel="noreferrer">voidex.cyou ↗</a>
+              <a class="pill small" href="https://github.com/axel0n/Voidex" target="_blank" rel="noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+          <div class="stat">
+            <p class="stat-num">89<small>/100</small></p>
+            <p class="stat-cap">tests where Voidex beat WinRAR 7.11 on size, 5.5% less output overall</p>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-main">
+            <p class="index">03</p>
+            <h2>SEC</h2>
+            <p class="pitch">Short Echo Compression. Recompresses archives in a single process through a bounded RAM pool, so the decompressed payload never touches the disk.</p>
+            <ul class="tags"><li>Rust</li><li>CLI</li><li>tar · zip · zstd</li></ul>
+            <div class="links">
+              <a class="pill small" href="https://github.com/axel0n/sec" target="_blank" rel="noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+          <div class="stat">
+            <p class="stat-num">0<small> B</small></p>
+            <p class="stat-cap">of intermediate disk writes. A 5 GiB archive skips 5 GiB of temp files</p>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-main">
+            <p class="index">04</p>
+            <h2>UsageRings</h2>
+            <p class="pitch">A minimal Claude usage widget that lives on the Windows desktop. Session and weekly limits as rings, right on your wallpaper.</p>
+            <ul class="tags"><li>C#</li><li>WPF</li><li>Windows</li></ul>
+            <div class="links">
+              <a class="pill small" href="https://github.com/axel0n/UsageRings/releases/latest" target="_blank" rel="noreferrer">Download ↗</a>
+              <a class="pill small" href="https://github.com/axel0n/UsageRings" target="_blank" rel="noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+          <div class="stat">
+            <p class="stat-num">220<small>px</small></p>
+            <p class="stat-cap">of wallpaper. Stays behind your windows, survives Win+D</p>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-main">
+            <p class="index">05</p>
+            <h2>Keysnipe</h2>
+            <p class="pitch">Watches Twitch chat for Steam keys and redeems them straight on your account, no browser in the loop.</p>
+            <ul class="tags"><li>Python</li><li>Twitch IRC</li><li class="muted">private</li></ul>
+          </div>
+          <div class="stat">
+            <p class="stat-num">~300<small>ms</small></p>
+            <p class="stat-cap">from a key appearing in chat to redeemed</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="contact reveal">
+        <p class="contact-line">Say <em>hi</em>.</p>
+        <div class="links">
+          <button class="pill mono" type="button" data-copy="paul_orwhatever" aria-label="Copy Discord username">
+            <code>discord: @paul_orwhatever</code><span class="copied" aria-live="polite">Copied</span>
+          </button>
+          <a class="pill" href="https://github.com/axel0n" target="_blank" rel="noreferrer">github.com/axel0n ↗</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-mark" aria-hidden="true">axel<span class="zero">0</span>n</div>
+      <p class="footer-meta">© 2026 Axel · Slovakia</p>
+    </footer>
+
+    <script src="field.js?v=1" defer></script>
+    <script src="main.js?v=1" defer></script>
+  </body>
+</html>
