@@ -75,30 +75,18 @@ h1 {
 .intro p { margin: 0 0 14px; color: var(--dim); }
 .links { display: flex; gap: 24px; margin-top: 28px !important; }
 
-.art {
-  margin: 0;
-  color: var(--fg);
-  font-family: var(--mono);
-  display: block;
-  line-height: 1.2;
-  white-space: pre;
-  user-select: none;
-  letter-spacing: 0;
-  /* fade the edges of the night sky into the page */
-  -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 52%, #000 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse 70% 62% at 50% 52%, #000 55%, transparent 100%);
-}
-.art .v { color: #e4e1d8; }                  /* the file's shades, as they are */
-.art .b {
-  color: #fff3f0;
-  text-shadow: 0 0 2px var(--red), 0 0 7px var(--red), 0 0 16px rgba(255, 74, 61, 0.6);
-}
+.art-slot { display: block; }
 
+.sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.hero, .work, .contact { position: relative; z-index: 1; }
 @keyframes blink { 50% { opacity: 0.25; text-shadow: none; } }
 
-@media (prefers-reduced-motion: reduce) {
-  .art .b { animation: none; }
-}
 
 @media (max-width: 820px) {
   .hero {
@@ -107,7 +95,7 @@ h1 {
     gap: 32px;
     padding-top: 48px;
   }
-  .art { justify-self: center; order: -1; }
+  .art-slot { justify-self: center; order: -1; }
 }
 
 /* ---------- hero text extras ---------- */
