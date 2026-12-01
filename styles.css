@@ -84,6 +84,9 @@ h1 {
   white-space: pre;
   user-select: none;
   letter-spacing: 0;
+  /* fade the edges of the night sky into the page */
+  -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 52%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 62% at 50% 52%, #000 55%, transparent 100%);
 }
 .art .v { color: #e4e1d8; }                  /* the file's shades, as they are */
 .art .b {
