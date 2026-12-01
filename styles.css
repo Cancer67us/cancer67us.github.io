@@ -94,7 +94,6 @@ mark {
 .tower .o { color: #c4664f; }                       /* red/orange paint */
 .tower .R { color: #ff5a48; }                       /* lit red by the lights */
 .tower .s { color: #8fa3d6; }                       /* stars */
-.tower .c { color: #fff; text-shadow: 0 0 3px #fff; }  /* climber */
 .tower .r {
   color: #ffd0c8;
   text-shadow: 0 0 3px #ff3b2f, 0 0 8px #ff3b2f, 0 0 18px rgba(255, 59, 47, 0.7);
