@@ -7,7 +7,7 @@
     <meta name="description" content="Axel, developer from Slovakia. Rust, Python, compression. Climbs radio towers." />
     <meta name="theme-color" content="#0b0b0a" />
     <link rel="preload" href="fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="stylesheet" href="styles.css?v=7" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   </head>
   <body>
@@ -16,6 +16,7 @@
     </aside>
 
     <main class="content">
+      <div class="main-col">
       <section id="intro" data-name="intro">
         <p class="prompt"><span class="user">axel@sk</span> ~ % ./whoami<span class="cursor"></span></p>
 
@@ -52,13 +53,15 @@
           <p class="actions">
             <a href="https://www.voidex.cyou" target="_blank" rel="noreferrer">▸ voidex.cyou</a>
             <a href="https://github.com/axel0n/Voidex" target="_blank" rel="noreferrer">▸ github</a>
+            <span class="live" data-repo="Voidex"></span>
           </p>
         </article>
 
         <article class="project">
           <header><h2><span class="num">03</span> SEC</h2><span class="meta">rust · cli</span></header>
           <p>Recompresses archives (tar.gz to tar.zst, zip to zip) without writing the unpacked data to disk. Everything goes through a fixed-size RAM buffer.</p>
-          <p class="actions"><a href="https://github.com/axel0n/sec" target="_blank" rel="noreferrer">▸ github</a></p>
+          <p class="actions"><a href="https://github.com/axel0n/sec" target="_blank" rel="noreferrer">▸ github</a>
+            <span class="live" data-repo="sec"></span></p>
         </article>
 
         <article class="project">
@@ -67,6 +70,7 @@
           <p class="actions">
             <a href="https://github.com/axel0n/UsageRings/releases/latest" target="_blank" rel="noreferrer">▸ download</a>
             <a href="https://github.com/axel0n/UsageRings" target="_blank" rel="noreferrer">▸ github</a>
+            <span class="live" data-repo="UsageRings"></span>
           </p>
         </article>
 
@@ -82,6 +86,40 @@
         <p class="dim">Code is on <a href="https://github.com/axel0n" target="_blank" rel="noreferrer">github.com/axel0n</a>.</p>
         <p class="eof">[eof]</p>
       </section>
+      </div>
+
+      <aside class="rail" aria-label="about and activity">
+        <div class="pane">
+          <p class="pane-title">─ neofetch</p>
+          <div class="fetch">
+<pre class="fetch-logo" aria-hidden="true">     <span class="r">*</span>
+    /|\
+   /_|_\
+   |\|/|
+   |/|\|
+  /|\|/|\
+  |/|\|\|
+ /_|_|_|_\</pre>
+            <dl class="fetch-info">
+              <dt class="who"><span class="user">axel</span>@<span class="user">sk</span></dt>
+              <dd class="rule">--------</dd>
+              <div><dt>loc</dt><dd>slovakia, <span id="fetch-time">--:--</span></dd></div>
+              <div><dt>langs</dt><dd>rust, python, ts, c#</dd></div>
+              <div><dt>focus</dt><dd>compression</dd></div>
+              <div><dt>codecs</dt><dd>zstd brotli lz4 xz</dd></div>
+              <div><dt>hobby</dt><dd>urban climbing</dd></div>
+              <div><dt>repos</dt><dd id="fetch-repos">…</dd></div>
+            </dl>
+          </div>
+          <p class="swatches" aria-hidden="true"><span style="color:#0b0b0a">███</span><span style="color:#ff4a3d">███</span><span style="color:#c4664f">███</span><span style="color:#e9e6dd">███</span><span style="color:#8fa3d6">███</span><span style="color:#4d4b45">███</span></p>
+        </div>
+
+        <div class="pane">
+          <p class="pane-title">─ git log --all --oneline</p>
+          <ol id="gitlog" class="gitlog"><li class="dim">fetching…</li></ol>
+          <p class="pane-foot">public repos only · live from github</p>
+        </div>
+      </aside>
     </main>
 
     <footer class="status" aria-hidden="true">
@@ -91,6 +129,6 @@
 
     <script src="tower-art.js?v=3" defer></script>
     <script src="tower.js?v=6" defer></script>
-    <script src="main.js?v=2" defer></script>
+    <script src="main.js?v=3" defer></script>
   </body>
 </html>
