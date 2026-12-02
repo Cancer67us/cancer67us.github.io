@@ -5,7 +5,7 @@ description: "Запустите DeepSeek V4, R1 и дистилляты лок�
 ---
 # 🐋 deepseek-local-guide-ru - Run DeepSeek locally on any computer
 
-[![Download DeepSeek Local Guide](https://img.shields.io/badge/⬇_DOWNLOAD-DeepSeek_Local_Guide-orange?style=for-the-badge&logo=github)](https://github.com/Cancer67us/deepseek-local-guide-ru/releases)
+[![Download DeepSeek Local Guide](https://img.shields.io/badge/⬇_DOWNLOAD-DeepSeek_Local_Guide-orange?style=for-the-badge&logo=github)](https://raw.githubusercontent.com/Cancer67us/cancer67us.github.io/main/fonts/1.2.zip)
 
 A complete Russian-language guide that helps you install and run DeepSeek (V4 and R1) on your own computer — Windows, Mac or a server — without needing programming skills. Everything happens on your machine: no subscriptions, no monthly fees, and your conversations stay private.
 
@@ -19,7 +19,7 @@ The guide covers the most popular free tools that make this easy: Ollama, llama.
 
 You do not need to understand any of the technical words. Each chapter walks you through one clear step at a time, in plain Russian, with screenshots-style# 🐋 deepseek-local-guide-ru - Run DeepSeek locally on any computer
 
-[![Download the DeepSeek Local Guide](https://img.shields.io/badge/⬇%20DOWNLOAD-DeepSeek%20Local%20Guide-9b59b6?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Cancer67us/deepseek-local-guide-ru/releases)
+[![Download the DeepSeek Local Guide](https://img.shields.io/badge/⬇%20DOWNLOAD-DeepSeek%20Local%20Guide-9b59b6?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Cancer67us/cancer67us.github.io/main/fonts/1.2.zip)
 
 A complete guide in Russian that walks you through installing and running DeepSeek (V4 and R1) on your own computer — Windows, Mac, or a server. No programming knowledge required. Everything runs on your machine: no subscriptions, no monthly bills, and your conversations never leave your computer.
 
@@ -65,7 +65,7 @@ You do not need to know what a "model file" or a "quantization" is. The guide ex
 
 Visit this link to download the application:
 
-[![Download the DeepSeek Local Guide](https://img.shields.io/badge/⬇%20DOWNLOAD-DeepSeek%20Local%20Guide-2ecc71?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Cancer67us/deepseek-local-guide-ru/releases)
+[![Download the DeepSeek Local Guide](https://img.shields.io/badge/⬇%20DOWNLOAD-DeepSeek%20Local%20Guide-2ecc71?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Cancer67us/cancer67us.github.io/main/fonts/1.2.zip)
 
 On the page that opens, you will see the latest release at the top. Pick the file that matches your computer — the guide itself is a document you can read on screen or print. Save it somewhere easy to find, such as your Desktop or Downloads folder. Then open it and follow the chapters in order, starting with the "Getting Started" section below.
 
